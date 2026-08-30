@@ -174,8 +174,8 @@ Password: Demo@123
 
 ### Admin Account
 ```
-Email: admin@demo.com
-Password: Demo@123
+Email: admin@medibook.com
+Password: Admin@12345
 ```
 
 ---

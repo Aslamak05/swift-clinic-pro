@@ -59,10 +59,10 @@ export default function Login() {
           </form>
 
           <div className="mt-6 rounded-lg border bg-muted/40 p-3 text-xs">
-            <div className="font-semibold">Quick demo login</div>
+            <div className="font-semibold">Admin access</div>
             <div className="mt-2 grid gap-2">
-              <button type="button" className="text-left hover:underline" onClick={() => fill("admin@demo.com", "Demo@123")}>
-                Admin — admin@demo.com
+              <button type="button" className="text-left hover:underline" onClick={() => fill("admin@medibook.com", "Admin@12345")}>
+                Admin — admin@medibook.com
               </button>
             </div>
           </div>
