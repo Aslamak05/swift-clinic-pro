@@ -2,6 +2,7 @@ import express from 'express';
 import cors from 'cors';
 import { connectDB } from './config/db.js';
 import { env } from './config/env.js';
+import { ensureDefaultAdmin } from './config/seedAdmin.js';
 import { errorHandler } from './middleware/error.js';
 import { startReminderScheduler } from './jobs/reminderScheduler.js';
 
@@ -50,6 +51,12 @@ app.use(errorHandler);
 async function start() {
   try {
     await connectDB();
+    const adminResult = await ensureDefaultAdmin();
+    if (adminResult.created) {
+      console.log('✓ Seeded default admin:', adminResult.user.email);
+    } else {
+      console.log('✓ Admin already exists:', adminResult.user.email);
+    }
     startReminderScheduler();
 
     app.listen(env.PORT, () => {
